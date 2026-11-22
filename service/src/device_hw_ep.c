@@ -211,7 +211,7 @@ static int populate_audioss_dma_ep_info(hw_ep_info_t *hw_ep_info, char *value)
     audioss_dma_config = &hw_ep_info->ep_config.audioss_dma_config;
 
     sscanf(value, "%20[^-]-%60s", arg, value);
-    strlcpy(lpaif_type, arg, strlen(arg)+1);
+    strlcpy(lpaif_type, arg, sizeof(lpaif_type));
     sscanf(value, "%20[^-]-%60s", arg, value);
 
     if (!strcmp(lpaif_type, "LPAIF_VA")) {
@@ -283,7 +283,7 @@ static int populate_slim_dp_usb_ep_info(hw_ep_info_t *hw_ep_info, char *value)
     if (hw_ep_info->intf == SLIMBUS) {/* read_dev_id for SLIMBUS */
         slim_config = &hw_ep_info->ep_config.slim_config;
         sscanf(value, "%20[^-]-%60s", arg, value);
-        strlcpy(dev_id, arg, strlen(arg)+1);
+        strlcpy(dev_id, arg, sizeof(dev_id));
         if (!strcmp(dev_id, "DEV1"))
             slim_config->dev_id = SLIMBUS_DEVICE_1;
         else if (!strcmp(dev_id, "DEV2"))
@@ -294,7 +294,7 @@ static int populate_slim_dp_usb_ep_info(hw_ep_info_t *hw_ep_info, char *value)
 
     }
     sscanf(value, "%20[^-]-%60s", arg, value);
-    strlcpy(dir, arg, strlen(arg)+1);
+    strlcpy(dir, arg, sizeof(dir));
 
     return populate_hw_ep_direction(hw_ep_info, dir);
 }
@@ -311,11 +311,11 @@ static int populate_cdc_dma_i2s_tdm_pcm_ep_info(hw_ep_info_t *hw_ep_info, char *
     cdc_dma_i2s_tdm_config = &hw_ep_info->ep_config.cdc_dma_i2s_tdm_config;
 
     sscanf(value, "%20[^-]-%60s", arg, value);
-    strlcpy(lpaif_type, arg, strlen(arg)+1);
+    strlcpy(lpaif_type, arg, sizeof(lpaif_type));
     sscanf(value, "%20[^-]-%60s", arg, value);
-    strlcpy(dir, arg, strlen(arg)+1);
+    strlcpy(dir, arg, sizeof(dir));
     sscanf(value, "%20[^-]-%60s", arg, value);
-    strlcpy(intf_idx, arg, strlen(arg)+1);
+    strlcpy(intf_idx, arg, sizeof(intf_idx));
 
     if(strstr(value, "VIRT-")) {
         /* with below statement, arg = VIRT, value = "x-codec" */
@@ -396,7 +396,7 @@ int populate_device_hw_ep_info(struct device_obj *dev_obj)
     }
 
     sscanf(dev_obj->name, "%20[^-]-%60s", arg, value);
-    strlcpy(intf, arg, strlen(arg)+1);
+    strlcpy(intf, arg, sizeof(intf));
 
     ret = populate_hw_ep_intf(&dev_obj->hw_ep_info, intf);
     if (ret)

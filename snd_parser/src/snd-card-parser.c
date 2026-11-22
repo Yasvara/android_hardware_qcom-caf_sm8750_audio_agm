@@ -285,7 +285,7 @@ static void snd_parse_card_properties(struct xml_userdata *data, const XML_Char 
 
 card_found:
         if (token)
-            strlcpy(data->data_buf, token, strlen(token) + 1);
+            strlcpy(data->data_buf, token, sizeof(data->data_buf));
 
         card_def->name = calloc(1, strlen(data->data_buf) + 1);
         if (!card_def->name)
@@ -354,12 +354,13 @@ static void snd_parse_device_custom_properties(struct xml_userdata *data, const 
     if (!pv_pair)
         return;
 
-    pv_pair->prop = calloc(1, strlen(tag_name) + 1);
+    size_t prop_len = strlen(tag_name) + 1;
+    pv_pair->prop = calloc(1, prop_len);
     if (!pv_pair->prop) {
         free(pv_pair);
         return;
     }
-    strlcpy(pv_pair->prop, tag_name, strlen(tag_name) + 1);
+    memcpy(pv_pair->prop, tag_name, prop_len);
     pv_pair->val = calloc(1, strlen(data->data_buf) + 1);
     if (!pv_pair->val) {
         free(pv_pair->prop);
