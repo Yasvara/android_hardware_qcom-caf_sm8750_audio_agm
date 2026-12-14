@@ -33,6 +33,9 @@
 #define LOG_TAG "AGM: session"
 
 #include <malloc.h>
+#include <agm/session_obj.h>
+
+struct session_pool *sess_pool = NULL;
 #include <string.h>
 #include <agm/session_obj.h>
 #include <agm/utils.h>
