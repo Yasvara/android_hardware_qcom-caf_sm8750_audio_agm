@@ -1,0 +1,24 @@
+cc_library_shared {
+    name: "libagmmixer",
+    owner: "qti",
+    vendor: true,
+
+    cflags: [
+        "-Wno-unused-parameter",
+        "-Wno-unused-result",
+    ],
+
+    srcs: ["agmmixer.c"],
+
+    export_include_dirs: ["."],
+
+    header_libs: [
+        "libagm_headers",
+        "libacdb_headers",
+    ],
+
+    shared_libs: [
+        "libexpat",
+        "libtinyalsa",
+    ],
+}
